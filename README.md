@@ -224,7 +224,7 @@ Analysis is performed in `Validation/Test_Workload/Demo.ipynb`, comparing total 
 
 ## Authors
 
-Dalal Ali (`ali@fortiss.org`), Prof. Dr. Rute Sofia (`sofia@fortiss.org`) — fortiss GmbH, IIoT, Munich, Germany.
+Dalal Ali, Rute Sofia (`sofia@fortiss.org`) — fortiss GmbH, IIoT, Munich, Germany.
 
 ## License
 
