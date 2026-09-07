@@ -1,0 +1,53 @@
+## Load: 2
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: matrix-multiplier-med-test
+  labels:
+    app: matrix-multiplier-med-test
+    group: pdlc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: matrix-multiplier-med-test
+  template:
+    metadata:
+      labels:
+        app: matrix-multiplier-med-test
+    spec:
+      containers:
+      - name: matrix-multiplier-med-test
+        image: docker.io/dalalali/matrix-multiplier:v0.0.0
+        resources:
+          requests:
+           memory: "45Mi"
+           cpu: "100m"
+          limits:
+           memory: "45Mi"
+           cpu: "200m"
+        ports:
+        - containerPort: 5000
+      affinity:
+       nodeAffinity:
+         requiredDuringSchedulingIgnoredDuringExecution:
+           nodeSelectorTerms:
+           - matchExpressions:
+             - key: PDLC
+               operator: Exists
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: matrix-multiplier-service-med-test
+spec:
+  selector:
+    app: matrix-multiplier-med-test
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000
+      nodePort: 40003 
+
+  type: NodePort
+

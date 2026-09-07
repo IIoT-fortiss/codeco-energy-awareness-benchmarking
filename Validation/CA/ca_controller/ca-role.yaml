@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2023 fortiss GmbH
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileContributor: Dalal Ali, fortiss
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole 
+metadata:
+  namespace: default
+  name: ca-resource-patcher
+rules:
+- apiGroups: ["codeco.com"]
+  resources: ["cas"]
+  verbs: ["patch", "create","get", "watch", "list"] # important for cidcar 
+- apiGroups: [""]
+  resources: ["nodes"]
+  verbs: ["get", "watch", "list"]
+- apiGroups: ["codeco.com"]
+  resources: ["acm-mons"]
+  verbs: ["get", "watch", "list"]
+- apiGroups: ["codeco.com"]
+  resources: ["mdm-mons"]
+  verbs: ["get", "watch", "list"]
+- apiGroups: ["codeco.com"]
+  resources: ["netma-mons"]
+  verbs: ["get", "watch", "list"] 

@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2023 fortiss GmbH
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileContributor: Dalal Ali, fortiss
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ca-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ca-controller
+  template:
+    metadata:
+      labels:
+        app: ca-controller
+    spec:
+      nodeName: master
+      serviceAccountName: default
+      containers:
+      - name: ca-controller
+        image: docker.io/dalalali/ca-controller:v0.0.0 #docker.io/dalalali/ca-controller:v1.0.0  
+        imagePullPolicy: Always
+        
+
+
+
+

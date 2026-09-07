@@ -1,0 +1,46 @@
+---
+###
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: matrix-multiplier-large
+  labels:
+    app: matrix-multiplier-large
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: matrix-multiplier-large
+  template:
+    metadata:
+      labels:
+        app: matrix-multiplier-large
+    spec:
+      containers:
+      - name: matrix-multiplier-large
+        image: docker.io/dalalali/matrix-multiplier:v0.0.0
+        resources:
+          requests:
+           memory: "45Mi"
+           cpu: "100m"
+          limits:
+           memory: "45Mi"
+           cpu: "300m"
+        ports:
+        - containerPort: 5000
+      nodeName: codeco  
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: matrix-multiplier-service-large
+spec:
+  selector:
+    app: matrix-multiplier-large
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000
+      nodePort: 40002
+
+  type: NodePort

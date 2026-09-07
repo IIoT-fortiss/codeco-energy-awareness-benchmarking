@@ -1,0 +1,162 @@
+## LOAD 1:
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: matrix-multiplier-small
+  labels:
+    app: matrix-multiplier-small
+    group: pdlc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: matrix-multiplier-small
+  template:
+    metadata:
+      labels:
+        app: matrix-multiplier-small
+    spec:
+      containers:
+      - name: matrix-multiplier-small
+        image: docker.io/dalalali/matrix-multiplier:v0.0.0
+        #imagePullPolicy: Always
+        resources:
+          requests:
+           memory: "45Mi"
+           cpu: "400m"
+          limits: 
+           memory: "45Mi"
+           cpu: "400m"
+        ports:
+        - containerPort: 5000
+      nodeName: working3
+      tolerations:
+      - key: "allowed"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"      
+
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: matrix-multiplier-service-small
+spec:
+  selector:
+    app: matrix-multiplier-small
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000
+      nodePort: 30011
+  type: NodePort
+
+
+---
+## Load: 2
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: matrix-multiplier-med
+  labels:
+    app: matrix-multiplier-med
+    group: pdlc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: matrix-multiplier-med
+  template:
+    metadata:
+      labels:
+        app: matrix-multiplier-med
+    spec:
+      containers:
+      - name: matrix-multiplier-med
+        image: docker.io/dalalali/matrix-multiplier:v0.0.0
+       #imagePullPolicy: Always
+        resources:
+          requests:
+           memory: "45Mi"
+           cpu: "400m" #"400m"
+          limits: 
+           memory: "45Mi"
+           cpu: "400m"           
+        ports:
+        - containerPort: 5000
+      nodeName: working4
+      tolerations:
+      - key: "allowed"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"      
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: matrix-multiplier-service-med
+spec:
+  selector:
+    app: matrix-multiplier-med
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000
+      nodePort: 30022
+
+  type: NodePort
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: matrix-multiplier-large
+  labels:
+    app: matrix-multiplier-large
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: matrix-multiplier-large
+  template:
+    metadata:
+      labels:
+        app: matrix-multiplier-large
+    spec:
+      containers:
+      - name: matrix-multiplier-large
+        image: docker.io/dalalali/matrix-multiplier:v0.0.0
+        #imagePullPolicy: Always
+        resources:
+          requests:
+           memory: "45Mi"
+           cpu: "400m"
+          limits: 
+           memory: "45Mi"
+           cpu: "400m"          
+        ports:
+        - containerPort: 5000
+      nodeName: working5
+      tolerations:
+      - key: "allowed"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: matrix-multiplier-service-large
+spec:
+  selector:
+    app: matrix-multiplier-large
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000
+      nodePort: 30033
+
+  type: NodePort
